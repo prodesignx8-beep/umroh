@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <title>MADINA TOUR - Biro Perjalanan Umroh Terpercaya</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        gold: {
+                            50: '#FEFCE8',
+                            100: '#FEF9C3',
+                            200: '#FEF08A',
+                            300: '#FDE047',
+                            400: '#FACC15',
+                            500: '#EAB308',
+                            600: '#CA8A04',
+                            700: '#A16207',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Kustomisasi Scrollbar yang halus */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #F8FAFC; }
+        ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #CA8A04; }
+        
+        /* Animasi shimmer untuk skeleton loading */
+        @keyframes shimmer {
+            0% { background-position: -400px 0; }
+            100% { background-position: 400px 0; }
+        }
+        .skeleton {
+            background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+            background-size: 800px 100%;
+            animation: shimmer 1.5s infinite linear;
+        }
+        /* Sembunyikan scrollbar pada list kategori mobile */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-[#F8FAFC] text-slate-800 antialiased selection:bg-gold-200 selection:text-slate-900">
+
+    <!-- ======================== NAVBAR ======================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Logo & Nama Usaha -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div id="navLogoContainer" class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-white shadow-md shadow-gold-500/20 overflow-hidden shrink-0">
+                        <i data-lucide="compass" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h1 id="navBrandName" class="text-lg md:text-xl font-extrabold tracking-tight text-slate-900 leading-none">
+                            MADINA <span class="text-gold-600">TOUR</span>
+                        </h1>
+                        <p id="navIzin" class="text-[10px] md:text-xs font-medium text-slate-500 mt-0.5">
+                            Biro Perjalanan Umroh Resmi
+                        </p>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+                    <a href="#katalog" class="hover:text-gold-600 transition-colors">Paket Umroh</a>
+                    <a href="#galeri" class="hover:text-gold-600 transition-colors">Galeri</a>
+                    <a href="#keunggulan" class="hover:text-gold-600 transition-colors">Keunggulan</a>
+                    <button type="button" onclick="openBookingModal()" class="hover:text-gold-600 transition-colors">Daftar</button>
+                </nav>
+
+                <!-- Tombol Aksi Header -->
+                <div class="flex items-center gap-2">
+                    <button onclick="openDirectWhatsApp()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-600 text-white text-xs sm:text-sm font-bold shadow-md shadow-gold-500/25 transition-all active:scale-95">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">Hubungi Kami</span>
+                        <span class="sm:hidden">WA</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ======================== HERO SECTION ======================== -->
+    <section class="relative bg-white overflow-hidden border-b border-slate-100">
+        <!-- Dekorasi halus latar -->
+        <div class="absolute inset-0 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:20px_20px] opacity-40"></div>
+        <div class="absolute -top-24 -right-24 w-72 h-72 bg-gold-200/40 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-gold-100/60 rounded-full blur-3xl"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16 lg:py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                <!-- Teks Hero -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-50 border border-gold-200 text-gold-700 text-xs font-bold mb-5">
+                        <i data-lucide="shield-check" class="w-4 h-4"></i>
+                        <span>Terdaftar Resmi & Berpengalaman</span>
+                    </div>
+                    <h2 id="heroTitle" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
+                        Wujudkan Ibadah <span class="text-gold-600">Umroh Nyaman</span> & Penuh Khusyuk
+                    </h2>
+                    <p id="heroTagline" class="mt-4 text-sm sm:text-base lg:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Pilihan paket Umroh Reguler, Plus Turki, hingga VIP dengan hotel dekat Masjidil Haram & Nabawi, pembimbing sesuai sunnah, serta fasilitas terbaik.
+                    </p>
+                    <div class="mt-7 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
+                        <a href="#katalog" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold shadow-lg shadow-slate-900/15 transition-all active:scale-95">
+                            <i data-lucide="search" class="w-4 h-4 text-gold-400"></i>
+                            Lihat Paket Umroh
+                        </a>
+                        <button type="button" onclick="openBookingModal()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white hover:bg-gold-50 text-slate-800 border border-slate-200 hover:border-gold-300 text-sm font-bold transition-all">
+                            <i data-lucide="calendar-check" class="w-4 h-4 text-gold-600"></i>
+                            Daftar / Konsultasi
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Banner Visual Hero -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl shadow-slate-200/80 border-4 border-white aspect-[4/3] bg-slate-100">
+                        <img id="heroBannerImg" 
+                             src="https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=1000&q=80" 
+                             referrerpolicy="no-referrer"
+                             onerror="handleDriveImgError(this, 'https://placehold.co/800x600/FEF9C3/A16207?text=MADINA+TOUR')"
+                             alt="Masjidil Haram Makkah" 
+                             class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md p-3.5 rounded-2xl shadow-lg flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-gold-100 text-gold-700 flex items-center justify-center">
+                                    <i data-lucide="award" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold text-slate-900">100% Kepastian Berangkat</p>
+                                    <p class="text-[11px] text-slate-500">Tiket & Hotel terkonfirmasi</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== KATALOG PAKET UMROH ======================== -->
+    <main id="katalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+        <!-- Header Katalog & Search Bar -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-gold-600">Pilihan Terbaik</span>
+                <h3 class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-1">Katalog Paket Umroh</h3>
+                <p class="text-sm text-slate-500 mt-1">Data harga & ketersediaan seat tersinkronisasi secara real-time.</p>
+            </div>
+
+            <!-- Kolom Pencarian -->
+            <div class="relative w-full md:w-80">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
+                <input id="searchInput" type="text" placeholder="Cari paket, hotel, atau bulan..." 
+                       class="w-full pl-11 pr-4 py-3 rounded-2xl bg-white border border-slate-200 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none text-sm font-medium transition-all shadow-sm">
+            </div>
+        </div>
+
+        <!-- Filter Kategori -->
+        <div id="categoryFilter" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-4">
+            <button data-cat="SEMUA" class="cat-btn active shrink-0 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-gold-500 text-white shadow-md shadow-gold-500/20">
+                Semua Paket
+            </button>
+            <!-- Kategori lain diisi otomatis dari Google Sheets -->
+        </div>
+
+        <!-- Indikator Status Sinkronisasi / Error -->
+        <div id="syncAlert" class="hidden mb-6 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-800 text-sm flex items-center gap-3">
+            <i data-lucide="wifi-off" class="w-5 h-5 shrink-0 text-amber-600"></i>
+            <span id="syncAlertText">Koneksi terganggu. Menampilkan data tersimpan sementara.</span>
+        </div>
+
+        <!-- Grid Katalog -->
+        <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Skeleton Loading (Default saat pertama kali buka) -->
+            <div class="bg-white rounded-3xl p-4 border border-slate-100 shadow-sm">
+                <div class="skeleton h-48 rounded-2xl mb-4"></div>
+                <div class="skeleton h-5 w-3/4 rounded-lg mb-2"></div>
+                <div class="skeleton h-4 w-1/2 rounded-lg mb-4"></div>
+                <div class="skeleton h-10 w-full rounded-xl"></div>
+            </div>
+            <div class="bg-white rounded-3xl p-4 border border-slate-100 shadow-sm hidden sm:block">
+                <div class="skeleton h-48 rounded-2xl mb-4"></div>
+                <div class="skeleton h-5 w-3/4 rounded-lg mb-2"></div>
+                <div class="skeleton h-4 w-1/2 rounded-lg mb-4"></div>
+                <div class="skeleton h-10 w-full rounded-xl"></div>
+            </div>
+            <div class="bg-white rounded-3xl p-4 border border-slate-100 shadow-sm hidden lg:block">
+                <div class="skeleton h-48 rounded-2xl mb-4"></div>
+                <div class="skeleton h-5 w-3/4 rounded-lg mb-2"></div>
+                <div class="skeleton h-4 w-1/2 rounded-lg mb-4"></div>
+                <div class="skeleton h-10 w-full rounded-xl"></div>
+            </div>
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden text-center py-16 bg-white rounded-3xl border border-slate-100">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-slate-100 flex items-center justify-center text-slate-400 mb-4">
+                <i data-lucide="package-search" class="w-8 h-8"></i>
+            </div>
+            <h4 class="text-lg font-bold text-slate-800">Paket tidak ditemukan</h4>
+            <p class="text-sm text-slate-500 mt-1">Coba gunakan kata kunci pencarian lain atau pilih kategori "Semua Paket".</p>
+        </div>
+    </main>
+
+    <!-- ======================== GALERI DOKUMENTASI ======================== -->
+    <section id="galeri" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 border-t border-slate-200/70">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-gold-600">Momen Perjalanan</span>
+                <h3 class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-1">Galeri Dokumentasi</h3>
+                <p class="text-sm text-slate-500 mt-1">Dokumentasi keberangkatan dan ibadah jamaah per angkatan.</p>
+            </div>
+            <!-- Urutkan Berdasarkan Waktu -->
+            <div class="flex items-center gap-2 shrink-0">
+                <i data-lucide="arrow-up-down" class="w-4 h-4 text-slate-400"></i>
+                <select id="gallerySort" onchange="renderGallery()" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none text-xs sm:text-sm font-semibold text-slate-700 shadow-sm">
+                    <option value="terbaru">Waktu: Terbaru</option>
+                    <option value="terlama">Waktu: Terlama</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Filter Per Angkatan -->
+        <div id="galleryBatchFilter" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-4">
+            <button onclick="setGalleryBatch('SEMUA')" class="shrink-0 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-gold-500 text-white shadow-md shadow-gold-500/20">
+                Semua Angkatan
+            </button>
+        </div>
+
+        <!-- Grid Galeri -->
+        <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- Diisi otomatis dari JavaScript -->
+        </div>
+
+        <!-- Empty State Galeri -->
+        <div id="galleryEmpty" class="hidden text-center py-14 bg-white rounded-3xl border border-slate-100">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-slate-100 flex items-center justify-center text-slate-400 mb-3">
+                <i data-lucide="image-off" class="w-7 h-7"></i>
+            </div>
+            <h4 class="text-base font-bold text-slate-800">Belum ada dokumentasi</h4>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">Pilih angkatan lain untuk melihat foto dokumentasi.</p>
+        </div>
+    </section>
+
+    <!-- ======================== KEUNGGULAN ======================== -->
+    <section id="keunggulan" class="bg-white border-y border-slate-100 py-14 md:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-wider text-gold-600">Mengapa Memilih Kami</span>
+                <h3 class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-1">Pelayanan Amanah & Profesional</h3>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="p-6 rounded-3xl bg-[#F8FAFC] border border-slate-100 hover:border-gold-300 transition-colors">
+                    <div class="w-12 h-12 rounded-2xl bg-gold-100 text-gold-700 flex items-center justify-center mb-4">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-900 mb-2">Izin Resmi Kemenag</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed">Legalitas terjamin dengan izin resmi PPIU sehingga ibadah terasa tenang dan aman.</p>
+                </div>
+                <div class="p-6 rounded-3xl bg-[#F8FAFC] border border-slate-100 hover:border-gold-300 transition-colors">
+                    <div class="w-12 h-12 rounded-2xl bg-gold-100 text-gold-700 flex items-center justify-center mb-4">
+                        <i data-lucide="building-2" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-900 mb-2">Hotel Strategis</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed">Akomodasi bintang 4 & 5 yang dekat dengan pelataran Masjidil Haram dan Nabawi.</p>
+                </div>
+                <div class="p-6 rounded-3xl bg-[#F8FAFC] border border-slate-100 hover:border-gold-300 transition-colors">
+                    <div class="w-12 h-12 rounded-2xl bg-gold-100 text-gold-700 flex items-center justify-center mb-4">
+                        <i data-lucide="plane" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-900 mb-2">Maskapai Nyaman</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed">Penerbangan terbaik dengan jadwal yang pasti tanpa transit yang melelahkan.</p>
+                </div>
+                <div class="p-6 rounded-3xl bg-[#F8FAFC] border border-slate-100 hover:border-gold-300 transition-colors">
+                    <div class="w-12 h-12 rounded-2xl bg-gold-100 text-gold-700 flex items-center justify-center mb-4">
+                        <i data-lucide="users" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-900 mb-2">Muthawif Berpengalaman</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed">Didampingi pembimbing ibadah yang ramah, sabar, dan membimbing sesuai sunnah.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== FOOTER ======================== -->
+    <footer class="bg-slate-900 text-slate-300 pt-12 pb-8 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-10 border-b border-slate-800">
+                <div>
+                    <h4 id="footerBrand" class="text-xl font-extrabold text-white">MADINA <span class="text-gold-400">TOUR</span></h4>
+                    <p id="footerTagline" class="text-sm text-slate-400 mt-2 leading-relaxed">Mitra Perjalanan Ibadah Umroh Terpercaya & Amanah.</p>
+                </div>
+                <div>
+                    <h5 class="text-sm font-bold text-white uppercase tracking-wider mb-3">Alamat Kantor</h5>
+                    <p id="footerAlamat" class="text-sm text-slate-400 leading-relaxed flex items-start gap-2">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-gold-400 shrink-0 mt-0.5"></i>
+                        <span>Jl. Raya Kudus - Jepara No. 123, Kudus, Jawa Tengah</span>
+                    </p>
+                </div>
+                <div>
+                    <h5 class="text-sm font-bold text-white uppercase tracking-wider mb-3">Kontak Layanan</h5>
+                    <button onclick="openDirectWhatsApp()" class="inline-flex items-center gap-2 text-sm text-gold-400 hover:text-gold-300 font-semibold">
+                        <i data-lucide="phone" class="w-4 h-4"></i>
+                        <span id="footerWA">Hubungi Admin WhatsApp</span>
+                    </button>
+                </div>
+            </div>
+            <div class="pt-6 text-center text-xs text-slate-500">
+                &copy; <span id="yearNow"></span> <span id="copyrightBrand">MADINA TOUR</span>. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ======================== MODAL DETAIL PAKET ======================== -->
+    <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-100 animate-[fadeIn_0.2s_ease-out]">
+            <div class="relative h-56 sm:h-64 bg-slate-100">
+                <img id="modalImg" alt="Detail Paket" referrerpolicy="no-referrer" onerror="window.handleDriveImgError && handleDriveImgError(this, 'https://placehold.co/800x500/FEF9C3/A16207?text=MADINA+TOUR')" class="w-full h-full object-cover">
+                <button onclick="closeModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-slate-800 flex items-center justify-center shadow-lg transition-all">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+                <div class="absolute bottom-4 left-4 flex items-center gap-2">
+                    <span id="modalKategori" class="px-3 py-1 rounded-full bg-gold-500 text-white text-xs font-bold shadow-md"></span>
+                    <span id="modalKode" class="px-3 py-1 rounded-full bg-slate-900/80 text-white text-xs font-mono"></span>
+                </div>
+            </div>
+            <div class="p-6 sm:p-8">
+                <h3 id="modalTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900"></h3>
+                <div class="mt-2 flex items-baseline gap-2">
+                    <span class="text-xs font-semibold text-slate-500">Harga mulai dari</span>
+                    <span id="modalHarga" class="text-2xl font-extrabold text-gold-600"></span>
+                </div>
+
+                <!-- Spesifikasi Umroh -->
+                <div class="grid grid-cols-2 gap-3 my-6">
+                    <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100 flex items-center gap-3">
+                        <i data-lucide="calendar" class="w-5 h-5 text-gold-600 shrink-0"></i>
+                        <div>
+                            <p class="text-[11px] text-slate-500">Jadwal Berangkat</p>
+                            <p id="modalJadwal" class="text-xs font-bold text-slate-800">-</p>
+                        </div>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100 flex items-center gap-3">
+                        <i data-lucide="clock" class="w-5 h-5 text-gold-600 shrink-0"></i>
+                        <div>
+                            <p class="text-[11px] text-slate-500">Durasi Program</p>
+                            <p id="modalDurasi" class="text-xs font-bold text-slate-800">-</p>
+                        </div>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100 flex items-center gap-3">
+                        <i data-lucide="plane" class="w-5 h-5 text-gold-600 shrink-0"></i>
+                        <div>
+                            <p class="text-[11px] text-slate-500">Maskapai</p>
+                            <p id="modalMaskapai" class="text-xs font-bold text-slate-800">-</p>
+                        </div>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100 flex items-center gap-3">
+                        <i data-lucide="building-2" class="w-5 h-5 text-gold-600 shrink-0"></i>
+                        <div>
+                            <p class="text-[11px] text-slate-500">Hotel</p>
+                            <p id="modalHotel" class="text-xs font-bold text-slate-800">-</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <h4 class="text-sm font-bold text-slate-900 mb-2">Deskripsi & Fasilitas</h4>
+                    <p id="modalDeskripsi" class="text-sm text-slate-600 leading-relaxed whitespace-pre-line"></p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <button id="modalWABtn" class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg shadow-emerald-600/20 transition-all active:scale-95">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i>
+                        <span>Pesan via WhatsApp</span>
+                    </button>
+                    <button onclick="scrollToFormFromModal()" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition-all">
+                        Daftar Sekarang
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================== MODAL FORM PENDAFTARAN ======================== -->
+    <div id="bookingModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-100">
+            <div class="relative bg-gradient-to-r from-slate-900 to-slate-800 px-6 sm:px-8 py-6 text-white">
+                <button type="button" onclick="closeBookingModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-all">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+                <span class="inline-block px-3 py-1 rounded-full bg-gold-500/20 text-gold-300 text-xs font-bold mb-2">Respon Cepat</span>
+                <h3 class="text-xl sm:text-2xl font-extrabold">Form Pendaftaran & Konsultasi</h3>
+                <p class="text-xs sm:text-sm text-slate-300 mt-1">Isi data di bawah ini, tim konsultan kami akan segera menghubungi Anda.</p>
+            </div>
+            <form id="bookingForm" class="p-6 sm:p-8 space-y-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-2">Nama Lengkap *</label>
+                        <input id="formNama" type="text" required placeholder="Contoh: H. Ahmad Fauzi" 
+                               class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none text-sm transition-all">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-2">Nomor WhatsApp *</label>
+                        <input id="formWA" type="tel" required placeholder="Contoh: 081234567890" 
+                               class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none text-sm transition-all">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-bold text-slate-700 mb-2">Paket yang Diminati</label>
+                        <select id="formPaket" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none text-sm transition-all">
+                            <option value="Konsultasi Umum">Konsultasi Umum / Tanya-tanya</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-2">Jumlah Jamaah</label>
+                        <input id="formJumlah" type="number" min="1" value="1" 
+                               class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none text-sm transition-all">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-2">Catatan / Pertanyaan (Opsional)</label>
+                    <textarea id="formCatatan" rows="3" placeholder="Tulis pertanyaan seputar jadwal, paspor, atau kamar..." 
+                              class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none text-sm transition-all"></textarea>
+                </div>
+                <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                    <button id="submitFormBtn" type="submit" class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gold-500 hover:bg-gold-600 text-white font-bold text-sm shadow-lg shadow-gold-500/25 transition-all active:scale-95">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                        <span>Kirim Pendaftaran</span>
+                    </button>
+                    <button type="button" onclick="closeBookingModal()" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition-all">
+                        Batal
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ======================== TOAST NOTIFIKASI ======================== -->
+    <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 text-sm font-medium border border-slate-700">
+        <i id="toastIcon" data-lucide="check-circle" class="w-5 h-5 text-gold-400 shrink-0"></i>
+        <span id="toastText">Berhasil!</span>
+    </div>
+
+    <!-- ======================== JAVASCRIPT UTAMA ======================== -->
+    <script>
+        /**
+         * =========================================================================
+         * KONFIGURASI UTAMA (URL Web App Google Apps Script)
+         * =========================================================================
+         */
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyVVm_xMbdYtYorKr4e4Ox9XGw7G0rtXkSQVI3Enj5oNf7ASBJn-Vq2-GdGMo2SzUHc9Q/exec";
+
+        // Key untuk penyimpanan Cache lokal (Stale-While-Revalidate)
+        const CACHE_KEY = "madina_tour_cache_v2";
+
+        // Helper aman untuk localStorage (mencegah error di iframe/mode privat)
+        const safeStorage = {
+            get(key) {
+                try { return localStorage.getItem(key); } catch (e) { return null; }
+            },
+            set(key, val) {
+                try { localStorage.setItem(key, val); } catch (e) {}
+            }
+        };
+
+        // Helper aman untuk merender ulang ikon Lucide
+        function refreshIcons() {
+            if (window.lucide && typeof window.lucide.createIcons === "function") {
+                window.lucide.createIcons();
+            }
+        }
+
+        // State Global Aplikasi
+        let allPackages = [];
+        let webSettings = {
+            nama_web: "MADINA TOUR",
+            tagline: "Mitra Perjalanan Ibadah Umroh Terpercaya & Amanah",
+            wa_admin: "6281234567890",
+            alamat: "Jl. Raya Kudus - Jepara No. 123, Kudus, Jawa Tengah",
+            izin_ppiu: "PPIU Resmi Kemenag RI"
+        };
+        let activeCategory = "SEMUA";
+        let allGallery = [];
+        let activeGalleryBatch = "SEMUA";
+        let currentModalItem = null;
+
+        // Data Default (Tampil instan jika cache/sheet masih kosong)
+        const FALLBACK_DATA = [
+            {
+                Kode: "UMR-01",
+                Nama_Item: "Paket Umroh Reguler 9 Hari (Keluarga & Pemula)",
+                Kategori: "Reguler",
+                Harga: 28500000,
+                Durasi: "9 Hari",
+                Maskapai: "Saudia Airlines",
+                Hotel: "Bintang 4 (Dekat Pelataran)",
+                Jadwal_Berangkat: "15 Februari 2027",
+                Sisa_Seat: "12 Seat",
+                Link_Gambar: "https://images.unsplash.com/photo-1565552645632-d725f8bfc19a?auto=format&fit=crop&w=800&q=80",
+                Deskripsi: "Perjalanan ibadah umroh 9 hari yang dirancang nyaman untuk keluarga dan jamaah pemula dengan pendampingan muthawif berpengalaman.\n\nFasilitas:\n- Tiket pesawat PP & visa umroh resmi\n- Hotel bintang 4 dekat Masjidil Haram & Nabawi\n- Makan 3x sehari menu Nusantara & bus AC eksklusif\n- Perlengkapan umroh lengkap, air zam-zam 5 liter & bimbingan manasik"
+            },
+            {
+                Kode: "UMR-02",
+                Nama_Item: "Paket Umroh Plus Madinah Nyaman 12 Hari",
+                Kategori: "Plus Wisata",
+                Harga: 34900000,
+                Durasi: "12 Hari",
+                Maskapai: "Garuda Indonesia",
+                Hotel: "Bintang 4 Setaraf (Ramah Lansia)",
+                Jadwal_Berangkat: "20 Maret 2027",
+                Sisa_Seat: "8 Seat",
+                Link_Gambar: "https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=800&q=80",
+                Deskripsi: "Program umroh dengan porsi waktu lebih leluasa di Masjid Nabawi dan Masjidil Haram, mengutamakan akses jalan kaki yang minim serta pendampingan khusus lansia.\n\nFasilitas:\n- Tiket pesawat PP & asuransi perjalanan komprehensif\n- Hotel bintang 4 ramah lansia\n- Makan 3x sehari + snack ziarah & handling bandara\n- Ziarah Thaif/Jabal Rahmah & muthawif senior"
+            },
+            {
+                Kode: "UMR-03",
+                Nama_Item: "Paket Umroh Executive View Haram 10 Hari",
+                Kategori: "VIP",
+                Harga: 45000000,
+                Durasi: "10 Hari",
+                Maskapai: "Saudia Airlines / Qatar Airways",
+                Hotel: "Bintang 5 (Ring 1 View Haram)",
+                Jadwal_Berangkat: "05 April 2027",
+                Sisa_Seat: "5 Seat",
+                Link_Gambar: "https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=800&q=80",
+                Deskripsi: "Layanan umroh eksklusif dengan akomodasi berpanorama langsung ke arah Masjidil Haram, jadwal fleksibel, dan layanan prioritas.\n\nFasilitas:\n- Tiket pesawat PP kelas prioritas & fast-track visa\n- Hotel bintang 5 area ring 1 Masjidil Haram & Nabawi\n- Fullboard buffet hotel & transportasi VIP\n- Lounge bandara, dokumentasi eksklusif & muthawif pribadi"
+            }
+        ];
+
+        // Data Default Galeri Dokumentasi
+        const FALLBACK_GALLERY = [
+            {
+                ID: "GAL-01",
+                Judul: "Keberangkatan Jamaah Umroh di Bandara",
+                Angkatan: "Angkatan 12",
+                Tanggal: "2026-11-10",
+                Link_Gambar: "https://images.unsplash.com/photo-1565552645632-d725f8bfc19a?auto=format&fit=crop&w=800&q=80",
+                Keterangan: "Suasana pelepasan, briefing akhir, dan doa bersama jamaah MADINA TOUR sebelum bertolak menuju Tanah Suci."
+            },
+            {
+                ID: "GAL-02",
+                Judul: "Kebersamaan Jamaah di Pelataran Masjid Nabawi",
+                Angkatan: "Angkatan 12",
+                Tanggal: "2026-11-14",
+                Link_Gambar: "https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=800&q=80",
+                Keterangan: "Momen foto bersama jamaah Angkatan 12 di bawah payung ikonik Masjid Nabawi Madinah seusai ziarah Raudhah."
+            },
+            {
+                ID: "GAL-03",
+                Judul: "Ibadah Tawaf & Doa Bersama di Masjidil Haram",
+                Angkatan: "Angkatan 13",
+                Tanggal: "2026-12-05",
+                Link_Gambar: "https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=800&q=80",
+                Keterangan: "Dokumentasi kekhusyukan jamaah Angkatan 13 saat melaksanakan rangkaian ibadah umroh dipandu muthawif."
+            }
+        ];
+
+        // Inisialisasi saat halaman dimuat
+        document.addEventListener("DOMContentLoaded", () => {
+            document.getElementById("yearNow").textContent = new Date().getFullYear();
+            refreshIcons();
+
+            // 1. Strategi Stale-While-Revalidate: Tampilkan cache instan jika ada
+            const cachedRaw = safeStorage.get(CACHE_KEY);
+            if (cachedRaw) {
+                try {
+                    const cached = JSON.parse(cachedRaw);
+                    if (cached.settings) applySettings(cached.settings);
+                    if (cached.data && cached.data.length > 0) {
+                        allPackages = cached.data;
+                        renderCategories();
+                        renderCatalog();
+                        populateFormPackages();
+                    }
+                    if (cached.gallery && cached.gallery.length > 0) {
+                        allGallery = cached.gallery;
+                        renderGalleryFilters();
+                        renderGallery();
+                    }
+                } catch (e) {
+                    console.warn("Cache tidak valid:", e);
+                }
+            }
+
+            // 2. Ambil data terbaru dari Google Sheets di latar belakang
+            fetchLatestData();
+
+            // Event Listener Pencarian
+            document.getElementById("searchInput").addEventListener("input", renderCatalog);
+
+            // Event Listener Form Pemesanan
+            document.getElementById("bookingForm").addEventListener("submit", handleFormSubmit);
+        });
+
+        /**
+         * Mengambil data terbaru dari Google Apps Script API
+         */
+        async function fetchLatestData() {
+            // Jika SCRIPT_URL belum diganti, gunakan data contoh
+            if (!SCRIPT_URL || SCRIPT_URL.includes("TEMPELKAN_URL")) {
+                if (allPackages.length === 0) {
+                    allPackages = FALLBACK_DATA;
+                    renderCategories();
+                    renderCatalog();
+                    populateFormPackages();
+                }
+                if (allGallery.length === 0) {
+                    allGallery = FALLBACK_GALLERY;
+                    renderGalleryFilters();
+                    renderGallery();
+                }
+                return;
+            }
+
+            try {
+                const res = await fetch(SCRIPT_URL);
+                if (!res.ok) throw new Error("Network response was not ok");
+                const json = await res.json();
+
+                if (json.status === "success") {
+                    document.getElementById("syncAlert").classList.add("hidden");
+
+                    const fetchedPackages = (json.data && json.data.length > 0) ? json.data : FALLBACK_DATA;
+                    const fetchedGallery = (json.gallery && json.gallery.length > 0) ? json.gallery : FALLBACK_GALLERY;
+
+                    // Simpan ke localStorage untuk kunjungan berikutnya
+                    safeStorage.set(CACHE_KEY, JSON.stringify({
+                        settings: json.settings,
+                        data: fetchedPackages,
+                        gallery: fetchedGallery
+                    }));
+
+                    if (json.settings) applySettings(json.settings);
+                    allPackages = fetchedPackages;
+                    allGallery = fetchedGallery;
+                    renderCategories();
+                    renderCatalog();
+                    populateFormPackages();
+                    renderGalleryFilters();
+                    renderGallery();
+                }
+            } catch (err) {
+                console.error("Gagal mengambil data Sheets:", err);
+                const alertBox = document.getElementById("syncAlert");
+                alertBox.classList.remove("hidden");
+                if (allPackages.length === 0) {
+                    allPackages = FALLBACK_DATA;
+                    renderCategories();
+                    renderCatalog();
+                    populateFormPackages();
+                }
+                if (allGallery.length === 0) {
+                    allGallery = FALLBACK_GALLERY;
+                    renderGalleryFilters();
+                    renderGallery();
+                }
+            }
+        }
+
+        /**
+         * Menerapkan pengaturan dinamis dari tab Pengaturan_Web
+         */
+        function applySettings(s) {
+            webSettings = { ...webSettings, ...s };
+            if (s.nama_web) {
+                document.title = `${s.nama_web} - Biro Perjalanan Umroh`;
+                document.getElementById("navBrandName").innerHTML = formatBrandName(s.nama_web);
+                document.getElementById("footerBrand").innerHTML = formatBrandName(s.nama_web);
+                document.getElementById("copyrightBrand").textContent = s.nama_web;
+            }
+            if (s.tagline) {
+                document.getElementById("heroTagline").textContent = s.tagline;
+                document.getElementById("footerTagline").textContent = s.tagline;
+            }
+            if (s.izin_ppiu) {
+                document.getElementById("navIzin").textContent = s.izin_ppiu;
+            }
+            if (s.alamat) {
+                document.getElementById("footerAlamat").innerHTML = `<i data-lucide="map-pin" class="w-4 h-4 text-gold-400 shrink-0 mt-0.5"></i><span>${s.alamat}</span>`;
+            }
+            if (s.banner_url) {
+                const bannerEl = document.getElementById("heroBannerImg");
+                delete bannerEl.dataset.triedThumb;
+                bannerEl.src = normalizeDriveImageUrl(s.banner_url);
+            }
+            if (s.logo_url) {
+                document.getElementById("navLogoContainer").innerHTML = `<img src="${normalizeDriveImageUrl(s.logo_url)}" loading="lazy" referrerpolicy="no-referrer" onerror="handleDriveImgError(this, 'https://placehold.co/100x100/FEF9C3/A16207?text=MT')" alt="Logo" class="w-full h-full object-cover">`;
+            }
+            refreshIcons();
+        }
+
+        /**
+         * Mengekstrak File ID dari berbagai format tautan Google Drive
+         */
+        function extractDriveFileId(url) {
+            if (!url) return null;
+            const str = String(url).trim();
+            const patterns = [
+                /\/file\/d\/([a-zA-Z0-9_-]+)/,
+                /lh3\.googleusercontent\.com\/d\/([a-zA-Z0-9_-]+)/,
+                /[?&]id=([a-zA-Z0-9_-]+)/
+            ];
+            for (const regex of patterns) {
+                const match = str.match(regex);
+                if (match && match[1]) return match[1];
+            }
+            return null;
+        }
+
+        /**
+         * Mengubah link Google Drive biasa menjadi URL CDN gambar ringan (lh3.googleusercontent.com)
+         */
+        function normalizeDriveImageUrl(url) {
+            if (!url) return "";
+            const str = String(url).trim();
+            const fileId = extractDriveFileId(str);
+            if (fileId && (str.includes("drive.google.com") || str.includes("googleusercontent.com"))) {
+                return `https://lh3.googleusercontent.com/d/${fileId}=w1000`;
+            }
+            return str;
+        }
+
+        /**
+         * Fallback otomatis jika lh3.googleusercontent.com gagal: coba endpoint thumbnail resmi Google Drive
+         */
+        function handleDriveImgError(img, fallbackUrl) {
+            const currentSrc = img.getAttribute("src") || "";
+            const fileId = extractDriveFileId(currentSrc);
+            if (fileId && !img.dataset.triedThumb) {
+                img.dataset.triedThumb = "1";
+                img.src = `https://drive.google.com/thumbnail?id=${fileId}&sz=w1000`;
+                return;
+            }
+            img.onerror = null;
+            img.src = fallbackUrl || "https://placehold.co/600x400/FEF9C3/A16207?text=MADINA+TOUR";
+        }
+
+        function formatBrandName(name) {
+            const parts = String(name).trim().split(" ");
+            if (parts.length > 1) {
+                const last = parts.pop();
+                return `${parts.join(" ")} <span class="text-gold-600">${last}</span>`;
+            }
+            return name;
+        }
+
+        /**
+         * Merender tombol filter kategori secara dinamis
+         */
+        function renderCategories() {
+            const container = document.getElementById("categoryFilter");
+            const uniqueCats = [...new Set(allPackages.map(item => String(item.Kategori || "Umroh").trim()))];
+
+            let html = `<button onclick="setCategory('SEMUA')" class="cat-btn shrink-0 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all ${activeCategory === 'SEMUA' ? 'bg-gold-500 text-white shadow-md shadow-gold-500/20' : 'bg-white text-slate-600 border border-slate-200 hover:border-gold-400'}">Semua Paket</button>`;
+            
+            uniqueCats.forEach(cat => {
+                const isActive = activeCategory === cat;
+                html += `<button onclick="setCategory('${cat.replace(/'/g, "\\'")}')" class="cat-btn shrink-0 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all ${isActive ? 'bg-gold-500 text-white shadow-md shadow-gold-500/20' : 'bg-white text-slate-600 border border-slate-200 hover:border-gold-400'}">${cat}</button>`;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function setCategory(cat) {
+            activeCategory = cat;
+            renderCategories();
+            renderCatalog();
+        }
+
+        /**
+         * Merender tombol filter per angkatan pada galeri
+         */
+        function renderGalleryFilters() {
+            const container = document.getElementById("galleryBatchFilter");
+            if (!container) return;
+            const batches = [...new Set(allGallery.map(g => String(g.Angkatan || "Umum").trim()))].filter(Boolean);
+            let html = `<button onclick="setGalleryBatch('SEMUA')" class="shrink-0 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all ${activeGalleryBatch === 'SEMUA' ? 'bg-gold-500 text-white shadow-md shadow-gold-500/20' : 'bg-white text-slate-600 border border-slate-200 hover:border-gold-400'}">Semua Angkatan</button>`;
+            batches.forEach(batch => {
+                const isActive = activeGalleryBatch === batch;
+                html += `<button onclick="setGalleryBatch('${batch.replace(/'/g, "\\'")}')" class="shrink-0 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all ${isActive ? 'bg-gold-500 text-white shadow-md shadow-gold-500/20' : 'bg-white text-slate-600 border border-slate-200 hover:border-gold-400'}">${batch}</button>`;
+            });
+            container.innerHTML = html;
+        }
+
+        function setGalleryBatch(batch) {
+            activeGalleryBatch = batch;
+            renderGalleryFilters();
+            renderGallery();
+        }
+
+        /**
+         * Merender grid galeri dengan filter angkatan & urutan waktu (terbaru/terlama)
+         */
+        function renderGallery() {
+            const grid = document.getElementById("galleryGrid");
+            const empty = document.getElementById("galleryEmpty");
+            const sortMode = (document.getElementById("gallerySort") || {}).value || "terbaru";
+            if (!grid || !empty) return;
+
+            const filtered = allGallery
+                .filter(g => activeGalleryBatch === "SEMUA" || String(g.Angkatan || "Umum").trim() === activeGalleryBatch)
+                .sort((a, b) => {
+                    const da = new Date(a.Tanggal || 0).getTime();
+                    const db = new Date(b.Tanggal || 0).getTime();
+                    return sortMode === "terlama" ? da - db : db - da;
+                });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = "";
+                empty.classList.remove("hidden");
+                return;
+            }
+            empty.classList.add("hidden");
+
+            grid.innerHTML = filtered.map(item => {
+                const imgUrl = normalizeDriveImageUrl(item.Link_Gambar) || "https://placehold.co/600x400/FEF9C3/A16207?text=DOKUMENTASI";
+                const tglText = formatTanggalIndo(item.Tanggal);
+                return `
+                <article class="group bg-white rounded-3xl border border-slate-100 overflow-hidden shadow-sm hover:shadow-xl hover:border-gold-200 transition-all duration-300 flex flex-col">
+                    <div class="relative h-56 overflow-hidden bg-slate-100">
+                        <img src="${imgUrl}" loading="lazy" referrerpolicy="no-referrer"
+                             onerror="handleDriveImgError(this, 'https://placehold.co/600x400/FEF9C3/A16207?text=DOKUMENTASI')"
+                             alt="${item.Judul || 'Dokumentasi Umroh'}"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 backdrop-blur-sm text-gold-700 text-[11px] font-bold shadow-sm">
+                            ${item.Angkatan || 'Dokumentasi'}
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col">
+                        <div class="text-[11px] font-semibold text-slate-400 mb-1 flex items-center gap-1.5">
+                            <i data-lucide="calendar" class="w-3.5 h-3.5 text-gold-500"></i>
+                            <span>${tglText}</span>
+                        </div>
+                        <h4 class="text-base font-extrabold text-slate-900 leading-snug mb-1.5 group-hover:text-gold-700 transition-colors">
+                            ${item.Judul || 'Momen Perjalanan'}
+                        </h4>
+                        <p class="text-xs text-slate-600 leading-relaxed line-clamp-2">
+                            ${item.Keterangan || ''}
+                        </p>
+                    </div>
+                </article>`;
+            }).join("");
+
+            refreshIcons();
+        }
+
+        function formatTanggalIndo(dateStr) {
+            if (!dateStr) return "-";
+            const d = new Date(dateStr);
+            if (isNaN(d.getTime())) return String(dateStr);
+            return d.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+        }
+
+        /**
+         * Merender kartu katalog paket umroh berdasarkan kategori & kata kunci pencarian
+         */
+        function renderCatalog() {
+            const grid = document.getElementById("catalogGrid");
+            const emptyState = document.getElementById("emptyState");
+            const query = (document.getElementById("searchInput").value || "").toLowerCase().trim();
+
+            const filtered = allPackages.filter(item => {
+                const cat = String(item.Kategori || "Umroh").trim();
+                const matchCat = activeCategory === "SEMUA" || cat === activeCategory;
+                const matchQuery = !query ||
+                    String(item.Nama_Item || "").toLowerCase().includes(query) ||
+                    String(item.Kode || "").toLowerCase().includes(query) ||
+                    String(item.Hotel || "").toLowerCase().includes(query) ||
+                    String(item.Maskapai || "").toLowerCase().includes(query) ||
+                    String(item.Jadwal_Berangkat || "").toLowerCase().includes(query) ||
+                    cat.toLowerCase().includes(query);
+                return matchCat && matchQuery;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = "";
+                emptyState.classList.remove("hidden");
+                return;
+            }
+
+            emptyState.classList.add("hidden");
+            grid.innerHTML = filtered.map((item, idx) => {
+                const hargaFormat = formatRupiah(item.Harga);
+                const imgUrl = normalizeDriveImageUrl(item.Link_Gambar) || "https://placehold.co/600x400/FEF9C3/A16207?text=MADINA+TOUR";
+                const seatBadge = item.Sisa_Seat ? `<span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-rose-600 text-white text-[10px] font-bold shadow">${item.Sisa_Seat}</span>` : "";
+                const safeKode = String(item.Kode || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+
+                return `
+                <article class="group bg-white rounded-3xl border border-slate-100 overflow-hidden shadow-sm hover:shadow-xl hover:border-gold-200 transition-all duration-300 flex flex-col">
+                    <div class="relative h-52 overflow-hidden bg-slate-100">
+                        <img src="${imgUrl}" loading="lazy" referrerpolicy="no-referrer"
+                             onerror="handleDriveImgError(this, 'https://placehold.co/600x400/FEF9C3/A16207?text=MADINA+TOUR')"
+                             alt="${item.Nama_Item}" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 backdrop-blur-sm text-gold-700 text-[11px] font-bold shadow-sm">
+                            ${item.Kategori || 'Umroh'}
+                        </span>
+                        ${seatBadge}
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col">
+                        <div class="text-[11px] font-semibold text-slate-400 mb-1 flex items-center gap-1.5">
+                            <i data-lucide="calendar" class="w-3.5 h-3.5 text-gold-500"></i>
+                            <span>${item.Jadwal_Berangkat || 'Jadwal Hubungi Admin'}</span>
+                        </div>
+                        <h4 class="text-base font-extrabold text-slate-900 line-clamp-2 leading-snug mb-3 group-hover:text-gold-700 transition-colors">
+                            ${item.Nama_Item}
+                        </h4>
+                        <div class="space-y-1.5 text-xs text-slate-600 mb-4">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="plane" class="w-3.5 h-3.5 text-slate-400"></i>
+                                <span class="truncate">${item.Maskapai || '-'}</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="building-2" class="w-3.5 h-3.5 text-slate-400"></i>
+                                <span class="truncate">${item.Hotel || '-'}</span>
+                            </div>
+                        </div>
+                        <div class="mt-auto pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+                            <div>
+                                <p class="text-[10px] font-medium text-slate-400">Mulai dari</p>
+                                <p class="text-lg font-extrabold text-gold-600">${hargaFormat}</p>
+                            </div>
+                            <button onclick="openModalByCode('${safeKode}')" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-gold-500 text-white text-xs font-bold transition-colors active:scale-95">
+                                Lihat Detail
+                            </button>
+                        </div>
+                    </div>
+                </article>`;
+            }).join("");
+
+            refreshIcons();
+        }
+
+        /**
+         * Mengisi pilihan paket pada form pendaftaran
+         */
+        function populateFormPackages() {
+            const select = document.getElementById("formPaket");
+            let html = `<option value="Konsultasi Umum">Konsultasi Umum / Tanya-tanya</option>`;
+            allPackages.forEach(item => {
+                html += `<option value="${item.Kode} - ${item.Nama_Item}">${item.Nama_Item} (${formatRupiah(item.Harga)})</option>`;
+            });
+            select.innerHTML = html;
+        }
+
+        /**
+         * Modal Detail Paket
+         */
+        function openModalByCode(kode) {
+            const item = allPackages.find(p => String(p.Kode) === String(kode));
+            if (!item) return;
+            currentModalItem = item;
+            const modalImg = document.getElementById("modalImg");
+            delete modalImg.dataset.triedThumb;
+            modalImg.src = normalizeDriveImageUrl(item.Link_Gambar) || "https://placehold.co/800x500/FEF9C3/A16207?text=MADINA+TOUR";
+            document.getElementById("modalKategori").textContent = item.Kategori || "Umroh";
+            document.getElementById("modalKode").textContent = item.Kode || "";
+            document.getElementById("modalTitle").textContent = item.Nama_Item || "";
+            document.getElementById("modalHarga").textContent = formatRupiah(item.Harga);
+            document.getElementById("modalJadwal").textContent = item.Jadwal_Berangkat || "-";
+            document.getElementById("modalDurasi").textContent = item.Durasi || "-";
+            document.getElementById("modalMaskapai").textContent = item.Maskapai || "-";
+            document.getElementById("modalHotel").textContent = item.Hotel || "-";
+            document.getElementById("modalDeskripsi").textContent = item.Deskripsi || "Silakan hubungi admin untuk informasi detail fasilitas dan itinerary.";
+
+            document.getElementById("modalWABtn").onclick = () => {
+                const text = `Assalamu'alaikum Admin ${webSettings.nama_web}, saya tertarik dan ingin menanyakan detail/pendaftaran paket:\n\n*Kode:* ${item.Kode}\n*Paket:* ${item.Nama_Item}\n*Harga:* ${formatRupiah(item.Harga)}\n\nMohon informasinya. Terima kasih.`;
+                const waUrl = `https://wa.me/${cleanPhone(webSettings.wa_admin)}?text=${encodeURIComponent(text)}`;
+                window.open(waUrl, "_blank");
+            };
+
+            const modal = document.getElementById("detailModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            document.body.style.overflow = "hidden";
+            refreshIcons();
+        }
+
+        function closeModal() {
+            const modal = document.getElementById("detailModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+            document.body.style.overflow = "";
+        }
+
+        function scrollToFormFromModal() {
+            const selectedPkg = currentModalItem ? `${currentModalItem.Kode} - ${currentModalItem.Nama_Item}` : null;
+            closeModal();
+            openBookingModal(selectedPkg);
+        }
+
+        function openBookingModal(presetPaket = null) {
+            if (presetPaket) {
+                document.getElementById("formPaket").value = presetPaket;
+            }
+            const modal = document.getElementById("bookingModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            document.body.style.overflow = "hidden";
+            refreshIcons();
+        }
+
+        function closeBookingModal() {
+            const modal = document.getElementById("bookingModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+            document.body.style.overflow = "";
+        }
+
+        // Klik di luar modal untuk menutup
+        document.getElementById("detailModal").addEventListener("click", (e) => {
+            if (e.target.id === "detailModal") closeModal();
+        });
+        document.getElementById("bookingModal").addEventListener("click", (e) => {
+            if (e.target.id === "bookingModal") closeBookingModal();
+        });
+
+        /**
+         * Mengirim data form ke tab Pesan_Masuk via Google Apps Script POST
+         */
+        async function handleFormSubmit(e) {
+            e.preventDefault();
+            const btn = document.getElementById("submitFormBtn");
+            const originalHTML = btn.innerHTML;
+
+            const payload = {
+                nama: document.getElementById("formNama").value.trim(),
+                whatsapp: document.getElementById("formWA").value.trim(),
+                paket: document.getElementById("formPaket").value,
+                jumlah_jamaah: document.getElementById("formJumlah").value,
+                catatan: document.getElementById("formCatatan").value.trim()
+            };
+
+            btn.disabled = true;
+            btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Mengirim...</span>`;
+            refreshIcons();
+
+            if (!SCRIPT_URL || SCRIPT_URL.includes("TEMPELKAN_URL")) {
+                setTimeout(() => {
+                    showToast("Data form siap! (Pasang SCRIPT_URL untuk menyimpan ke Google Sheets)");
+                    btn.disabled = false;
+                    btn.innerHTML = originalHTML;
+                    refreshIcons();
+                    document.getElementById("bookingForm").reset();
+                    closeBookingModal();
+                }, 800);
+                return;
+            }
+
+            try {
+                const res = await fetch(SCRIPT_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify(payload)
+                });
+                const json = await res.json();
+                if (json.status === "success") {
+                    showToast("Terima kasih! Pendaftaran Anda berhasil terkirim.");
+                    document.getElementById("bookingForm").reset();
+                    closeBookingModal();
+                } else {
+                    showToast("Maaf, gagal mengirim data. Silakan coba via WhatsApp.", true);
+                }
+            } catch (err) {
+                console.error(err);
+                showToast("Gangguan koneksi. Silakan hubungi langsung via WhatsApp.", true);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalHTML;
+                refreshIcons();
+            }
+        }
+
+        function openDirectWhatsApp() {
+            const text = `Assalamu'alaikum Admin ${webSettings.nama_web}, saya ingin berkonsultasi mengenai program Umroh.`;
+            window.open(`https://wa.me/${cleanPhone(webSettings.wa_admin)}?text=${encodeURIComponent(text)}`, "_blank");
+        }
+
+        function cleanPhone(num) {
+            let p = String(num || "").replace(/\D/g, "");
+            if (p.startsWith("0")) p = "62" + p.slice(1);
+            return p;
+        }
+
+        function formatRupiah(val) {
+            const num = Number(val);
+            if (isNaN(num) || num <= 0) return "Hubungi Admin";
+            return new Intl.NumberFormat("id-ID", {
+                style: "currency",
+                currency: "IDR",
+                maximumFractionDigits: 0
+            }).format(num);
+        }
+
+        function showToast(msg, isError = false) {
+            const box = document.getElementById("toastBox");
+            const icon = document.getElementById("toastIcon");
+            document.getElementById("toastText").textContent = msg;
+            icon.setAttribute("data-lucide", isError ? "alert-circle" : "check-circle");
+            icon.className = `w-5 h-5 shrink-0 ${isError ? "text-rose-400" : "text-gold-400"}`;
+            refreshIcons();
+            box.classList.remove("hidden");
+            setTimeout(() => box.classList.add("hidden"), 4000);
+        }
+    </script>
+</body>
+</html>
